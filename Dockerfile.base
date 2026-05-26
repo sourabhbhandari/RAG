@@ -1,0 +1,26 @@
+# ── Stage 1: Python dependencies ────────────────────────────────────────────
+FROM python:3.11-slim AS deps
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Stage 2: Download embedding model ───────────────────────────────────────
+FROM deps AS base
+
+RUN python - <<'EOF'
+import sys
+from sentence_transformers import SentenceTransformer
+
+print("==> Downloading embedding model: all-MiniLM-L6-v2 (~90 MB) ...", flush=True)
+model = SentenceTransformer("all-MiniLM-L6-v2")
+# Warm-up pass to confirm weights loaded correctly
+_ = model.encode(["hello world"])
+print("==> Model download complete.", flush=True)
+EOF

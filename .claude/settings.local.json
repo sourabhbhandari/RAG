@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/sourabh/codebase/RAG/src/ingestion /Users/sourabh/codebase/RAG/src/vectorstore /Users/sourabh/codebase/RAG/src/rag /Users/sourabh/codebase/RAG/scripts)",
+      "Bash(python3 -c ' *)"
+    ],
+    "additionalDirectories": [
+      "/Users/sourabh/codebase/RAG/src"
+    ]
+  }
+}
