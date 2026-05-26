@@ -1,0 +1,33 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# LangChain ecosystem
+langchain==0.3.9
+langchain-community==0.3.9
+langchain-anthropic==0.3.0
+langchain-qdrant==0.2.0
+langchain-huggingface==0.1.2
+
+# Vector store
+qdrant-client==1.12.1
+
+# Embeddings
+sentence-transformers==3.3.1
+
+# Object storage
+minio==7.2.11
+
+# Document parsing
+pypdf==5.1.0
+python-docx==1.1.2
+python-pptx==1.0.2
+
+# Config & utilities
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+python-multipart==0.0.17
+
+# Anthropic SDK (used by langchain-anthropic)
+anthropic==0.40.0
